@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Portfolio Dashboard</string>
+    
+    <!-- Navigation -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_messages">Messages</string>
+    <string name="nav_analytics">Analytics</string>
+    <string name="nav_settings">Settings</string>
+    
+    <!-- Dashboard -->
+    <string name="dashboard_greeting">Good Morning</string>
+    <string name="dashboard_total_messages">Total Messages</string>
+    <string name="dashboard_weekly_visitors">Weekly Visitors</string>
+    <string name="dashboard_traffic_trend">Traffic Trend (7 days)</string>
+    <string name="dashboard_latest_messages">Latest Messages</string>
+    
+    <!-- Messages -->
+    <string name="messages_title">Messages</string>
+    <string name="messages_search_hint">Search messages...</string>
+    <string name="messages_anonymous">Anonymous</string>
+    <string name="messages_mark_read">Mark as Read</string>
+    <string name="messages_archive">Archive</string>
+    
+    <!-- Analytics -->
+    <string name="analytics_title">Analytics</string>
+    <string name="analytics_page_views">Page Views</string>
+    <string name="analytics_bounce_rate">Bounce Rate</string>
+    <string name="analytics_daily_visitors">Daily Visitors</string>
+    <string name="analytics_top_pages">Top Pages</string>
+    
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_new_messages">New Messages</string>
+    <string name="settings_weekly_reports">Weekly Reports</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_about">About</string>
+    <string name="settings_version">Version 1.0.0</string>
+    <string name="settings_feedback">Send Feedback</string>
+</resources>
+
