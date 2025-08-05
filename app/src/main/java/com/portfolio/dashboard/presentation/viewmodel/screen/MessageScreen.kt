@@ -10,12 +10,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.portfolio.dashboard.presentation.viewmodel.UserViewModel
+import com.portfolio.dashboard.data.models.AnonMessage
+import com.portfolio.dashboard.presentation.viewmodel.MessageViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun UserScreen(
-    viewModel: UserViewModel = hiltViewModel()
+fun MessageScreen(
+    viewModel: MessageViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -31,12 +32,12 @@ fun UserScreen(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "Users",
+                text = "Messages",
                 style = MaterialTheme.typography.headlineMedium
             )
 
             Button(
-                onClick = { viewModel.loadUsers() }
+                onClick = { viewModel.loadMessages() }
             ) {
                 Text("Refresh")
             }
@@ -71,14 +72,14 @@ fun UserScreen(
             Spacer(modifier = Modifier.height(16.dp))
         }
 
-        // Users list
+        // Messages list
         LazyColumn(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            items(uiState.users) { user ->
-                UserItem(
-                    user = user,
-                    onDelete = { viewModel.deleteUser(user.id ?: 0) }
+            items(uiState.messages) { message ->
+                MessageItem(
+                    message = message,
+                    onDelete = { viewModel.deleteMessage(message.id) }
                 )
             }
         }
@@ -87,8 +88,8 @@ fun UserScreen(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun UserItem(
-    user: com.portfolio.dashboard.data.models.User,
+fun MessageItem(
+    message: AnonMessage,
     onDelete: () -> Unit
 ) {
     Card(
@@ -99,22 +100,20 @@ fun UserItem(
             modifier = Modifier.padding(16.dp)
         ) {
             Text(
-                text = user.name,
+                text = message.message,
                 style = MaterialTheme.typography.titleMedium
             )
             Text(
-                text = user.email,
+                text = message.ipAddress,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
-            user.createdAt?.let { createdAt ->
-                Text(
-                    text = "Created: $createdAt",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
+            Text(
+                text = "Created: ${message.createdAt}",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
 
             Spacer(modifier = Modifier.height(8.dp))
 

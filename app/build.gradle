@@ -1,4 +1,5 @@
 plugins {
+    
     id 'com.android.application'
     id 'org.jetbrains.kotlin.android'
     id 'kotlin-kapt'
@@ -21,6 +22,15 @@ android {
         vectorDrawables {
             useSupportLibrary true
         }
+        def localProperties = new Properties()
+        def localPropertiesFile = rootProject.file('local.properties')
+        if (localPropertiesFile.exists()) {
+            localPropertiesFile.withInputStream { stream ->
+                localProperties.load(stream)
+            }
+        }
+        buildConfigField "String", "SUPABASE_URL", localProperties.getProperty('SUPABASE_URL', '"')
+        buildConfigField "String", "SUPABASE_ANON_KEY", localProperties.getProperty('SUPABASE_ANON_KEY', '"')
     }
 
     buildTypes {
@@ -41,6 +51,7 @@ android {
 
     buildFeatures {
         compose true
+        buildConfig true
     }
 
     composeOptions {

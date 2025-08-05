@@ -35,9 +35,9 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.portfolio.dashboard.presentation.viewmodel.screen.MessageScreen
 import com.portfolio.dashboard.ui.theme.PortfolioDashboardTheme.appColors
 import com.portfolio.dashboard.ui.screens.dashboard.DashboardScreen
-import com.portfolio.dashboard.ui.screens.messages.MessagesScreen
 import com.portfolio.dashboard.ui.screens.settings.SettingsScreen
 import com.portfolio.dashboard.ui.screens.analytics.DetailedStatsScreen
 
@@ -262,7 +262,7 @@ fun PortfolioNavigation() {
                 DashboardScreen(colors = appColors)
             }
             composable(Screen.Messages.route) {
-                MessagesScreen(colors = appColors)
+                MessageScreen()
             }
             composable(Screen.Analytics.route) {
                 DetailedStatsScreen()
